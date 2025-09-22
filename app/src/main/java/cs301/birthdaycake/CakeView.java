@@ -77,20 +77,21 @@ public class CakeView extends SurfaceView {
      * the position of the bottom left corner of the candle
      */
     public void drawCandle(Canvas canvas, float left, float bottom) {
-        canvas.drawRect(left, bottom - candleHeight, left + candleWidth, bottom, candlePaint);
-
-        if(cakeModel.isLit || cakeModel.hasCandles) {
-            //draw the outer flame
-            float flameCenterX = left + candleWidth / 2;
-            float flameCenterY = bottom - wickHeight - candleHeight - outerFlameRadius / 3;
-            canvas.drawCircle(flameCenterX, flameCenterY, outerFlameRadius, outerFlamePaint);
-
-            //draw the inner flame
-            flameCenterY += outerFlameRadius / 3;
-            canvas.drawCircle(flameCenterX, flameCenterY, innerFlameRadius, innerFlamePaint);
-        }
 
         if(cakeModel.hasCandles) {
+            canvas.drawRect(left, bottom - candleHeight, left + candleWidth, bottom, candlePaint);
+            if (cakeModel.isLit) {
+                //draw the outer flame
+                float flameCenterX = left + candleWidth / 2;
+                float flameCenterY = bottom - wickHeight - candleHeight - outerFlameRadius / 3;
+                canvas.drawCircle(flameCenterX, flameCenterY, outerFlameRadius, outerFlamePaint);
+
+                //draw the inner flame
+                flameCenterY += outerFlameRadius / 3;
+                canvas.drawCircle(flameCenterX, flameCenterY, innerFlameRadius, innerFlamePaint);
+            }
+
+
             //draw the wick
             float wickLeft = left + candleWidth / 2 - wickWidth / 2;
             float wickTop = bottom - wickHeight - candleHeight;
@@ -130,10 +131,10 @@ public class CakeView extends SurfaceView {
         //Then a second cake layer
         canvas.drawRect(cakeLeft, top, cakeLeft + cakeWidth, bottom, cakePaint);
         //Now a candle in the center
-        if(cakeModel.hasCandles) {
+
             drawCandle(canvas, cakeLeft + cakeWidth / 3 - candleWidth / 2, cakeTop);
             drawCandle(canvas, cakeLeft + cakeWidth * 2 / 3 - candleWidth, cakeTop);
-        }
+
 
 
     }//onDraw
